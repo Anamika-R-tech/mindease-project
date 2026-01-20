@@ -26,7 +26,7 @@ const AIChat: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "" });
+      const ai = new GoogleGenAI({ apiKey: "AIzaSyAZ8w0wDBiSTvhJY3Hfl6zPlcigOrH2i2g" });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: input,
@@ -54,23 +54,23 @@ const AIChat: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 pb-8 px-4 h-screen flex flex-col bg-[#F4FAF8]">
+    <div className="pt-24 pb-8 px-4 h-screen flex flex-col bg-[#0F1C2E]">
       <div className="max-w-5xl mx-auto w-full h-full flex flex-col space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between bg-white/80 backdrop-blur-md border border-white p-4 rounded-3xl shadow-sm">
+        <div className="flex items-center justify-between bg-white/5 border border-white/10 p-4 rounded-3xl">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#8FBC8F] to-[#7BC8A4] rounded-2xl flex items-center justify-center animate-pulse shadow-sm">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#8FBC8F] to-[#E6E6FA] rounded-2xl flex items-center justify-center animate-pulse">
                 <i className="fa-solid fa-lotus text-white"></i>
             </div>
             <div>
-              <h2 className="text-[#2F4F4F] font-serif font-bold">SerenAI</h2>
-              <p className="text-[#2F4F4F]/40 text-xs flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-ping"></span>
-                Attuned to your peace
+              <h2 className="text-white font-serif font-bold">SerenAI</h2>
+              <p className="text-white/40 text-xs flex items-center gap-1">
+                <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping"></span>
+                Always here to listen
               </p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-4 text-[#2F4F4F]/20 text-xs uppercase tracking-widest font-bold">
+          <div className="hidden sm:flex items-center gap-4 text-white/30 text-xs uppercase tracking-widest font-bold">
             <span>Validation</span>
             <span>•</span>
             <span>Support</span>
@@ -92,8 +92,8 @@ const AIChat: React.FC = () => {
               <div 
                 className={`max-w-[85%] sm:max-w-[70%] p-5 rounded-[2rem] text-sm md:text-base leading-relaxed ${
                   m.role === 'user' 
-                    ? 'bg-[#8FBC8F] text-white rounded-tr-none shadow-md shadow-[#8FBC8F]/10' 
-                    : 'bg-white text-[#2F4F4F]/90 border border-gray-100 rounded-tl-none shadow-sm'
+                    ? 'bg-[#8FBC8F] text-white rounded-tr-none shadow-lg shadow-[#8FBC8F]/10' 
+                    : 'bg-white/10 text-white/90 border border-white/10 rounded-tl-none'
                 }`}
               >
                 {m.text}
@@ -102,10 +102,10 @@ const AIChat: React.FC = () => {
           ))}
           {isLoading && (
             <div className="flex justify-start">
-              <div className="bg-white/80 backdrop-blur-sm p-5 rounded-[2rem] rounded-tl-none border border-gray-100 flex gap-2 shadow-sm">
-                <div className="w-2 h-2 bg-[#8FBC8F]/40 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-[#8FBC8F]/40 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-2 h-2 bg-[#8FBC8F]/40 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+              <div className="bg-white/10 p-5 rounded-[2rem] rounded-tl-none border border-white/10 flex gap-2">
+                <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce"></div>
+                <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
               </div>
             </div>
           )}
@@ -118,7 +118,7 @@ const AIChat: React.FC = () => {
               <button
                 key={i}
                 onClick={() => { setInput(chip); }}
-                className="px-4 py-2 bg-white/60 border border-white text-[#2F4F4F]/60 rounded-full text-xs hover:bg-[#8FBC8F] hover:text-white transition-all active:scale-95 shadow-sm"
+                className="px-4 py-2 bg-white/5 border border-white/10 text-white/60 rounded-full text-xs hover:bg-[#8FBC8F] hover:text-white transition-all active:scale-95"
               >
                 {chip}
               </button>
@@ -127,24 +127,24 @@ const AIChat: React.FC = () => {
         )}
 
         {/* Input */}
-        <div className="bg-white/90 backdrop-blur-xl border border-white p-4 rounded-3xl space-y-3 shadow-lg">
+        <div className="bg-white/5 border border-white/10 p-4 rounded-3xl space-y-3">
           <div className="flex items-center gap-3">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
               placeholder="Share what's on your mind..."
-              className="flex-1 bg-transparent border-none text-[#2F4F4F] outline-none resize-none h-12 py-2 placeholder:text-[#2F4F4F]/20"
+              className="flex-1 bg-transparent border-none text-white outline-none resize-none h-12 py-2 placeholder:text-white/20"
             />
             <button
               onClick={handleSend}
               disabled={isLoading || !input.trim()}
-              className="w-12 h-12 bg-[#8FBC8F] text-white rounded-2xl flex items-center justify-center hover:bg-[#7ba87b] transition-all disabled:opacity-30 disabled:hover:bg-[#8FBC8F] shadow-sm"
+              className="w-12 h-12 bg-[#8FBC8F] text-white rounded-2xl flex items-center justify-center hover:bg-[#7ba87b] transition-all disabled:opacity-30 disabled:hover:bg-[#8FBC8F]"
             >
               <i className="fa-solid fa-paper-plane"></i>
             </button>
           </div>
-          <p className="text-[10px] text-[#2F4F4F]/30 text-center uppercase tracking-widest font-medium">
+          <p className="text-[10px] text-white/20 text-center uppercase tracking-widest">
             SerenAI is an AI support companion, not a replacement for professional therapy.
           </p>
         </div>

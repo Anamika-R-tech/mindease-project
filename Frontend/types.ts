@@ -1,12 +1,5 @@
 
-export type Page = 'landing' | 'auth' | 'dashboard' | 'history' | 'chat' | 'toolkit' | 'profile';
-
-export interface User {
-  name: string;
-  email: string;
-  avatar?: string;
-  bio?: string;
-}
+export type Page = 'landing' | 'auth' | 'dashboard' | 'history' | 'chat' | 'toolkit';
 
 export interface MoodEntry {
   id: string;

@@ -6,13 +6,12 @@ import Dashboard from './pages/Dashboard';
 import MoodHistory from './pages/MoodHistory';
 import AIChat from './pages/AIChat';
 import Toolkit from './pages/Toolkit';
-import ProfilePage from './pages/ProfilePage';
 import Navbar from './components/Navbar';
-import { Page, MoodEntry, User } from './types';
+import { Page, MoodEntry } from './types';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('landing');
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<{ name: string } | null>(null);
   const [moods, setMoods] = useState<MoodEntry[]>([
     { id: '1', date: '2023-10-20', mood: 'Happy', note: 'Had a great walk in the park.' },
     { id: '2', date: '2023-10-21', mood: 'Stressed', note: 'Work deadline approaching.' },
@@ -23,17 +22,8 @@ const App: React.FC = () => {
   const navigate = (page: Page) => setCurrentPage(page);
 
   const handleLogin = (name: string) => {
-    setUser({ 
-      name, 
-      email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
-      bio: "Finding peace one day at a time.",
-      avatar: ""
-    });
+    setUser({ name });
     setCurrentPage('dashboard');
-  };
-
-  const handleUpdateUser = (updatedUser: User) => {
-    setUser(updatedUser);
   };
 
   const addMood = (entry: Omit<MoodEntry, 'id'>) => {
@@ -47,7 +37,7 @@ const App: React.FC = () => {
         <Navbar 
             currentPage={currentPage} 
             navigate={navigate} 
-            user={user || { name: 'Sarah', email: 'sarah@example.com' }} 
+            userName={user?.name || 'Sarah'} 
         />
       )}
       
@@ -58,9 +48,6 @@ const App: React.FC = () => {
         {currentPage === 'history' && <MoodHistory moods={moods} />}
         {currentPage === 'chat' && <AIChat />}
         {currentPage === 'toolkit' && <Toolkit />}
-        {currentPage === 'profile' && user && (
-          <ProfilePage user={user} onUpdate={handleUpdateUser} />
-        )}
       </main>
     </div>
   );

@@ -154,35 +154,14 @@ const Toolkit: React.FC = () => {
               </div>
             </div>
           </div>
-          
-          {/* Centered Progress Circle */}
-          <div className="relative w-48 h-48 flex items-center justify-center">
-            <svg className="w-full h-full transform -rotate-90 absolute inset-0">
-              <circle 
-                cx="50%" 
-                cy="50%" 
-                r="70" 
-                stroke="currentColor" 
-                strokeWidth="10" 
-                fill="transparent" 
-                className="text-white/10" 
-              />
-              <circle 
-                cx="50%" 
-                cy="50%" 
-                r="70" 
-                stroke="currentColor" 
-                strokeWidth="10" 
-                fill="transparent" 
-                strokeDasharray="440" 
-                strokeDashoffset={440 - (440 * 56) / 100} 
-                strokeLinecap="round"
-                className="text-[#8FB9A8]" 
-              />
+          <div className="w-48 h-48 relative">
+            <svg className="w-full h-full transform -rotate-90">
+              <circle cx="96" cy="96" r="80" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-white/10" />
+              <circle cx="96" cy="96" r="80" stroke="currentColor" strokeWidth="12" fill="transparent" strokeDasharray="502" strokeDashoffset="220" className="text-[#8FB9A8]" />
             </svg>
-            <div className="z-10 flex flex-col items-center justify-center text-center">
-              <span className="text-4xl font-bold leading-none">56%</span>
-              <span className="text-[10px] uppercase tracking-widest opacity-40 mt-1">Monthly Goal</span>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-4xl font-bold">56%</span>
+              <span className="text-[10px] uppercase tracking-widest opacity-40">Monthly Goal</span>
             </div>
           </div>
         </div>

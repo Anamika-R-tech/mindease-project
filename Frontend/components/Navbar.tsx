@@ -1,14 +1,14 @@
 
 import React from 'react';
-import { Page, User } from '../types';
+import { Page } from '../types';
 
 interface NavbarProps {
   currentPage: Page;
   navigate: (page: Page) => void;
-  user: User;
+  userName: string;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ currentPage, navigate, user }) => {
+const Navbar: React.FC<NavbarProps> = ({ currentPage, navigate, userName }) => {
   const navItems: { label: string; value: Page; icon: string }[] = [
     { label: 'Home', value: 'dashboard', icon: 'fa-house' },
     { label: 'Mood History', value: 'history', icon: 'fa-chart-line' },
@@ -47,17 +47,13 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, navigate, user }) => {
 
       <div className="flex items-center gap-4">
         <span className="hidden sm:inline text-xs font-semibold text-[#2F4F4F]/60 bg-white/40 px-3 py-1 rounded-full border border-white/30">
-          Hello, {user.name}
+          Hello, {userName}
         </span>
         <button 
-            onClick={() => navigate('profile')}
-            className={`w-10 h-10 rounded-full bg-white/50 border flex items-center justify-center hover:bg-white transition-all overflow-hidden ${currentPage === 'profile' ? 'border-[#8FB9A8] ring-2 ring-[#8FB9A8]/20' : 'border-white/50'}`}
+            onClick={() => navigate('landing')}
+            className="w-10 h-10 rounded-full bg-white/50 border border-white/50 flex items-center justify-center hover:bg-white transition-colors"
         >
-          {user.avatar ? (
-            <img src={user.avatar} alt="Profile" className="w-full h-full object-cover" />
-          ) : (
-            <i className="fa-solid fa-user text-[#2F4F4F]"></i>
-          )}
+          <i className="fa-solid fa-user text-[#2F4F4F]"></i>
         </button>
       </div>
     </nav>
